@@ -1,0 +1,39 @@
+<routes>
+    <vType id="car" accel="2.6" decel="4.5" sigma="0.5" length="5" maxSpeed="25"/>
+    <route id="B2_B4" edges="B2A1 A1B4"/>
+    <route id="B2_B1" edges="B2A1 A1B1"/>
+    <route id="B2_B3" edges="B2A1 A1B3"/>
+    <route id="B4_B2" edges="B4A1 A1B2"/>
+    <route id="B4_B3" edges="B4A1 A1B3"/>
+    <route id="B4_B1" edges="B4A1 A1B1"/>
+    <route id="B1_B3" edges="B1A1 A1B3"/>
+    <route id="B1_B4" edges="B1A1 A1B4"/>
+    <route id="B1_B2" edges="B1A1 A1B2"/>
+    <route id="B3_B1" edges="B3A1 A1B1"/>
+    <route id="B3_B2" edges="B3A1 A1B2"/>
+    <route id="B3_B4" edges="B3A1 A1B4"/>
+    <routeDistribution id="from_B2">
+        <route refId="B2_B4" probability="0.55"/>
+        <route refId="B2_B1" probability="0.21"/>
+        <route refId="B2_B3" probability="0.24"/>
+    </routeDistribution>
+    <routeDistribution id="from_B4">
+        <route refId="B4_B2" probability="0.55"/>
+        <route refId="B4_B3" probability="0.21"/>
+        <route refId="B4_B1" probability="0.24"/>
+    </routeDistribution>
+    <routeDistribution id="from_B1">
+        <route refId="B1_B3" probability="0.55"/>
+        <route refId="B1_B4" probability="0.21"/>
+        <route refId="B1_B2" probability="0.24"/>
+    </routeDistribution>
+    <routeDistribution id="from_B3">
+        <route refId="B3_B1" probability="0.55"/>
+        <route refId="B3_B2" probability="0.21"/>
+        <route refId="B3_B4" probability="0.24"/>
+    </routeDistribution>
+    <flow id="flow_B2" type="car" route="from_B2" begin="0" end="600" vehsPerHour="550"/>
+    <flow id="flow_B4" type="car" route="from_B4" begin="0" end="600" vehsPerHour="300"/>
+    <flow id="flow_B1" type="car" route="from_B1" begin="0" end="600" vehsPerHour="650"/>
+    <flow id="flow_B3" type="car" route="from_B3" begin="0" end="600" vehsPerHour="350"/>
+</routes>

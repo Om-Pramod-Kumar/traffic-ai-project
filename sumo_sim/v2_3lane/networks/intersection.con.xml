@@ -1,0 +1,14 @@
+<connections>
+    <connection from="B2A1" to="A1B4" fromLane="1" toLane="1"/>
+    <connection from="B2A1" to="A1B1" fromLane="0" toLane="0"/>
+    <connection from="B2A1" to="A1B3" fromLane="2" toLane="2"/>
+    <connection from="B4A1" to="A1B2" fromLane="1" toLane="1"/>
+    <connection from="B4A1" to="A1B3" fromLane="0" toLane="0"/>
+    <connection from="B4A1" to="A1B1" fromLane="2" toLane="2"/>
+    <connection from="B1A1" to="A1B3" fromLane="1" toLane="1"/>
+    <connection from="B1A1" to="A1B4" fromLane="0" toLane="0"/>
+    <connection from="B1A1" to="A1B2" fromLane="2" toLane="2"/>
+    <connection from="B3A1" to="A1B1" fromLane="1" toLane="1"/>
+    <connection from="B3A1" to="A1B2" fromLane="0" toLane="0"/>
+    <connection from="B3A1" to="A1B4" fromLane="2" toLane="2"/>
+</connections>
