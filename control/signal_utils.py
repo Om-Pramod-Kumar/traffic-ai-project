@@ -43,3 +43,12 @@ def build_phases(cfg_path, tls_id="A1"):
         "EW_S": make(EW_EDGES, {"s", "l"}), "EW_R": make(EW_EDGES, {"r"}),
     }
     return phases, "".join(base())
+
+def build_movements(cfg_path, tls_id="A1"):
+    net = sumolib.net.readNet(_net_path(cfg_path))
+    m = {}
+    for edge in net.getNode(tls_id).getIncoming():
+        for lane in edge.getLanes():
+            for c in lane.getOutgoing():
+                m[(edge.getID(), c.getTo().getID())] = c.getDirection().lower()
+    return m

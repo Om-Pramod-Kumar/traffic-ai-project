@@ -8,9 +8,10 @@ LANES, SPEED = 3, 13.89
 
 LEFT_LANE, STRAIGHT_LANE, RIGHT_LANE = 0, 1, 2
 
-NODES = {"A1": (100, 100, "traffic_light"), "B1": (200, 100, "priority"),
-         "B2": (100, 200, "priority"), "B3": (0, 100, "priority"),
-         "B4": (100, 0, "priority")}
+ARM = 300
+NODES = {"A1": (ARM, ARM, "traffic_light"),
+         "B1": (2 * ARM, ARM, "priority"), "B2": (ARM, 2 * ARM, "priority"),
+         "B3": (0, ARM, "priority"),       "B4": (ARM, 0, "priority")}
 # approach arm -> (straight exit, left exit, right exit), from the driver's point of view
 TURNS = {"B2": ("B4", "B1", "B3"), "B4": ("B2", "B3", "B1"),
          "B1": ("B3", "B4", "B2"), "B3": ("B1", "B2", "B4")}

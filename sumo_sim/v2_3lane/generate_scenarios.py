@@ -17,7 +17,7 @@ def write_scenario(name, rates, shares=(0.70, 0.15, 0.15), surge=None, ambulance
     surge: (arm, start_s, length_s, extra_vph). ambulance: (arm, depart_s) -> goes straight."""
     head = ['    <vType id="car" accel="2.6" decel="4.5" sigma="0.5" length="5" maxSpeed="25"/>']
     if ambulance:
-        head.append('    <vType id="ambulance" vClass="emergency" accel="3.0" decel="5.0" '
+        head.append('    <vType id="ambulance" vClass="emergency" speedFactor="1.3" accel="3.0" decel="5.0" '
                     'sigma="0.5" length="6" maxSpeed="30" color="1,0,0"/>')
     for arm, (st, lf, rt) in TURNS.items():
         for dest in (st, lf, rt):
@@ -37,9 +37,9 @@ def write_scenario(name, rates, shares=(0.70, 0.15, 0.15), surge=None, ambulance
         timed.append((start, f'    <flow id="surge_{arm}" type="car" route="from_{arm}" '
                              f'begin="{start}" end="{start + length}" vehsPerHour="{extra}"/>'))
     if ambulance:
-        arm, depart = ambulance
-        timed.append((depart, f'    <vehicle id="ambulance_1" type="ambulance" '
-                              f'route="{arm}_{TURNS[arm][0]}" depart="{depart}"/>'))
+        for k, (arm, depart) in enumerate(ambulance, 1):
+            timed.append((depart, f'    <vehicle id="ambulance_{k}" type="ambulance" '
+                                  f'route="{arm}_{TURNS[arm][0]}" depart="{depart}" departSpeed="max"/>'))
     timed.sort(key=lambda t: t[0])
 
     xml = "<routes>\n" + "\n".join(head) + "\n" + "\n".join(x for _, x in timed) + "\n</routes>\n"
@@ -58,13 +58,14 @@ def log(name, rates, shares, surge, amb):
 
 # ---- named scenarios (controlled experiments) ----
 named = {
-    "light":      {a: 150 for a in ARMS},
-    "heavy":      {a: 600 for a in ARMS},
-    "imbalanced": {"B2": 600, "B4": 600, "B1": 150, "B3": 150},
-    "ambulance":  {a: 300 for a in ARMS},
+    "light":           {a: 150 for a in ARMS},
+    "heavy":           {a: 600 for a in ARMS},
+    "imbalanced":      {"B2": 600, "B4": 600, "B1": 150, "B3": 150},
+    "ambulance":       {a: 300 for a in ARMS},
+    "ambulance_heavy": {a: 600 for a in ARMS},
 }
 for name, rates in named.items():
-    amb = ("B3", 60) if name == "ambulance" else None
+    amb = [("B3", 60), ("B2", 200), ("B1", 330), ("B4", 460)] if name.startswith("ambulance") else None
     write_scenario(name, rates, ambulance=amb)
     log(name, rates, (0.70, 0.15, 0.15), None, amb)
 
