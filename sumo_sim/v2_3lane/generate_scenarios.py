@@ -63,6 +63,10 @@ named = {
     "imbalanced":      {"B2": 600, "B4": 600, "B1": 150, "B3": 150},
     "ambulance":       {a: 300 for a in ARMS},
     "ambulance_heavy": {a: 600 for a in ARMS},
+    "footage_light": {'B2': 255, 'B4': 303, 'B1': 350, 'B3': 287},
+    "footage_mid": {'B2': 365, 'B4': 432, 'B1': 500, 'B3': 409},
+    "footage": {'B2': 511, 'B4': 605, 'B1': 700, 'B3': 573},
+    "ambulance_footage": {'B2': 511, 'B4': 605, 'B1': 700, 'B3': 573},
 }
 for name, rates in named.items():
     amb = [("B3", 60), ("B2", 200), ("B1", 330), ("B4", 460)] if name.startswith("ambulance") else None
