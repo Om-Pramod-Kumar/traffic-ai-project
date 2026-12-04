@@ -5,3 +5,4 @@ __pycache__/
 *.pt
 detection/sample_footage/*
 *.log
+detection/emergency_data/

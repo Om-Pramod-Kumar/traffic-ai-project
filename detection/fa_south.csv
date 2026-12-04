@@ -1,0 +1,6 @@
+confirmed_at_s,track_id,class,conf
+1.94,8,ambulance_on,0.84
+5.01,16,ambulance_on,0.64
+12.1,33,firetruck_on,0.54
+14.04,40,firetruck_on,0.72
+15.58,42,ambulance_on,0.58
