@@ -6,3 +6,4 @@ __pycache__/
 detection/sample_footage/*
 *.log
 detection/emergency_data/
+emergency_data_v2.zip
